@@ -12,8 +12,21 @@
 #include "cocos2d.h"
 #include "Cannon.hpp"
 
+enum class GameState : uint8_t
+{
+    None,
+    Playing,
+    Win,
+    GameOver
+};
+
 struct Projectile {
     cocos2d::Sprite* bullet = nullptr;
+    cocos2d::Vec2 velocity;
+};
+
+struct Bomb {
+    cocos2d::Sprite* pSprite = nullptr;
     cocos2d::Vec2 velocity;
 };
 
@@ -38,6 +51,10 @@ public:
         kChildTagCannon,
         kChildTagBullet,
         kChildTagAlien,
+        kChildTagBomb,
+        
+        kChildTagResultBanner,
+        kChildTagResultText,
 	};
 
 public:
@@ -56,8 +73,11 @@ private:
 	cocos2d::Rect _safeArea;
 	float _scaleRatio;
     
+    GameState _gameState = GameState::None;
+    
     Cannon* _pCannon = nullptr;
     std::unique_ptr<Projectile> _projectile;
+    std::unique_ptr<Bomb> _bomb;
     
     std::vector<Alien> _aliens;
     float _stepTimer = 0.0f;
@@ -69,6 +89,12 @@ private:
     
     int _score = 0;
     cocos2d::Label* _pLblScore = nullptr;
+    
+    int _lives = 0;
+    cocos2d::Label* _pLblLives = nullptr;
+    
+    cocos2d::LayerColor* _pBanner = nullptr;
+    cocos2d::Label* _pLblResult = nullptr;
 
 public:
 
@@ -94,9 +120,18 @@ private:
     
     void _updateCannonPosition(float dt);
     void _updateProjectile(float dt);
+    void _updateBomb(float dt); 
     void _updateAliens(float dt);
     void _checkProjectileCollision();
+    void _checkBombCollision();
     void _updateScore();
+    void _updateLives();
+    
+    bool _isReachedCannonRow();
+    void _checkWin();
+    void _checkLose();
+    void _showResult(bool isWin);
+    void _restart();
 
 };
 

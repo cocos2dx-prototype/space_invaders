@@ -53,6 +53,7 @@ void Cannon::_initObjects() {
     auto pSprite = Sprite::create("cannon.png");
     this->addChild(pSprite, kChildTagSprite);
     pSprite->setPosition(Vec2(pSprite->getBoundingBox().size.width * 0.5f, pSprite->getBoundingBox().size.height * 0.5f));
+    _pSprite = pSprite;
     
     this->setContentSize(pSprite->getBoundingBox().size);
 }
@@ -83,6 +84,17 @@ Vec2 Cannon::getMovementDelta(float delta) {
 
     Vec2 pos = dir * CANNON::MOVEMENTSPEED * delta;
     return pos;
+}
+
+Rect Cannon::getBoundingBoxWorld() {
+    Size size = _pSprite->getBoundingBox().size;
+    Vec2 origin = this->getPosition();
+    
+    Rect rect(origin.x,
+                origin.y,
+                size.width,
+                size.height);
+    return rect;
 }
 
 

@@ -27,6 +27,10 @@ namespace GAME {
     const float SCREEN_HEIGHT = 760.0f;
     const float SHOT_SPEED = 400.0f;
     const int SCORE_STEP = 10;
+    const int INFORMATION_ROW = 5;
+    const int INFORMATION_COL = 8;
+    const int INFORMATION_GAP_X = 60.0f;
+    const int INFORMATION_GAP_Y = 50.0f;
 
     const std::map<int, std::string> MAP_ALIEN_BY_ROW = {
         {0, ASSETS::INVADER_TOP},
@@ -37,6 +41,9 @@ namespace GAME {
     };
 
     const float BOMB_INTERVAL = 1.0f;
+    const int MAX_LIVES = 3;
+    const float BOMB_SPEED = 220.0f;
+    const float STEP_INTERVAL = 0.6f;
 }
 
 #endif /* StyleGuide_h */

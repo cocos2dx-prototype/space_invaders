@@ -49,6 +49,7 @@ private:
 
 public:
     cocos2d::Vec2 getMovementDelta(float delta);
+    cocos2d::Rect getBoundingBoxWorld();
 };
 
 #endif /* Cannon_hpp */
